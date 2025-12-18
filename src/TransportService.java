@@ -1,4 +1,3 @@
-/// Напоминалка: у меня честно нет идей как развить это, может потом добавить что-то по типу Каспия?
 public class TransportService {
     private String serviceName;
     public TransportService(String serviceName) {

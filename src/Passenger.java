@@ -1,4 +1,3 @@
-/// напоминалка: Можно по идеи сделать возраст людей, но мне просто честно лень.
 public class Passenger {
     private String name;
     private int age;
