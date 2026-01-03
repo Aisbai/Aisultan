@@ -24,6 +24,7 @@ public class Main{
             System.out.println("Bus " + bus2.getBusNumber() + " has more seats than " + bus1.getBusNumber());
         } else {
             System.out.println("Both buses have the same number of seats.");
+
         }
         sc.close();
     }
