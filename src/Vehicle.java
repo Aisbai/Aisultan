@@ -1,42 +1,35 @@
-abstract class Vehicle {
-    private String vehicleId;
-    private String driverName;
+class Vehicle {
+    private String id;
     private int capacity;
 
-    public Vehicle(String vehicleId, String driverName, int capacity) {
-        this.vehicleId = vehicleId;
-        this.driverName = driverName;
+    public Vehicle(String id, int capacity) {
+        this.id = id;
         this.capacity = capacity;
     }
 
-    // Abstract method to be implemented by subclasses
-    public abstract void displayInfo();
+    public String getId() {
+        return id;
+    }
 
-    // Getters and setters
-    public String getVehicleId() { return vehicleId; }
-    public void setVehicleId(String vehicleId) { this.vehicleId = vehicleId; }
-
-    public String getDriverName() { return driverName; }
-    public void setDriverName(String driverName) { this.driverName = driverName; }
-
-    public int getCapacity() { return capacity; }
-    public void setCapacity(int capacity) { this.capacity = capacity; }
-
-    @Override
-    public String toString() {
-        return "Vehicle ID: " + vehicleId + ", Driver: " + driverName + ", Capacity: " + capacity;
+    public int getCapacity() {
+        return capacity;
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        Vehicle vehicle = (Vehicle) obj;
-        return vehicleId.equals(vehicle.vehicleId);
+    public String toString() {
+        return "ID: " + id + ", Capacity: " + capacity;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Vehicle)) return false;
+        Vehicle v = (Vehicle) o;
+        return id.equals(v.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(vehicleId);
+        return id.hashCode();
     }
 }

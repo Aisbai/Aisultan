@@ -1,67 +1,59 @@
-public class TransportService {
-    private String serviceName;
-    public TransportService(String serviceName) {
-        this.serviceName = serviceName;
+import java.util.ArrayList;
+
+class TransportService {
+    private ArrayList<Bus> buses = new ArrayList<>();
+    private ArrayList<Passenger> passengers = new ArrayList<>();
+
+    public void addBus(Bus bus) {
+        buses.add(bus);
     }
-    public String getServiceName() {
-        return serviceName;
+
+    public void addPassenger(Passenger passenger) {
+        passengers.add(passenger);
     }
-    public void setServiceName(String serviceName) {
-        this.serviceName = serviceName;
+
+    // Filtering
+    public void showBusesByRoute(String route) {
+        for (Bus b : buses) {
+            if (b.getRoute().equalsIgnoreCase(route)) {
+                System.out.println(b);
+            }
+        }
     }
-    public void displayInfo() {
-        System.out.println("Transport Service: " + serviceName);
-            private List<Bus> buses;
-            private List<Passenger> passengers;
 
-            public TransportService() {
-                buses = new ArrayList<>();
-                passengers = new ArrayList<>();
+    // Searching
+    public void findPassenger(String name) {
+        for (Passenger p : passengers) {
+            if (p.getName().equalsIgnoreCase(name)) {
+                System.out.println(p);
+                return;
             }
+        }
+        System.out.println("Passenger not found");
+    }
 
-            // Add a bus
-            public void addBus(Bus bus) {
-                buses.add(bus);
+    // Sorting (simple bubble sort)
+    public void sortPassengersByAge() {
+        for (int i = 0; i < passengers.size() - 1; i++) {
+            for (int j = 0; j < passengers.size() - 1; j++) {
+                if (passengers.get(j).getAge() > passengers.get(j + 1).getAge()) {
+                    Passenger temp = passengers.get(j);
+                    passengers.set(j, passengers.get(j + 1));
+                    passengers.set(j + 1, temp);
+                }
             }
+        }
+    }
 
-            // Add a passenger
-            public void addPassenger(Passenger passenger) {
-                passengers.add(passenger);
-            }
+    public void showAllBuses() {
+        for (Bus b : buses) {
+            System.out.println(b);
+        }
+    }
 
-            // Filter buses by route
-            public List<Bus> filterBusesByRoute(String route) {
-                return buses.stream()
-                        .filter(bus -> bus.getRoute().equalsIgnoreCase(route))
-                        .collect(Collectors.toList());
-            }
-
-            // Search passenger by name
-            public Passenger searchPassengerByName(String name) {
-                return passengers.stream()
-                        .filter(p -> p.getName().equalsIgnoreCase(name))
-                        .findFirst()
-                        .orElse(null);
-            }
-
-            // Sort passengers by age
-            public List<Passenger> sortPassengersByAge() {
-                return passengers.stream()
-                        .sorted(Comparator.comparingInt(Passenger::getAge))
-                        .collect(Collectors.toList());
-            }
-
-            // Display all buses
-            public void displayAllBuses() {
-                System.out.println("\n=== All Buses ===");
-                buses.forEach(Bus::displayInfo);
-            }
-
-            // Display all passengers
-            public void displayAllPassengers() {
-                System.out.println("\n=== All Passengers ===");
-                passengers.forEach(System.out::println);
-            }
+    public void showAllPassengers() {
+        for (Passenger p : passengers) {
+            System.out.println(p);
         }
     }
 }
