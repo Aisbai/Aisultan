@@ -1,5 +1,7 @@
 package model;
 
+import java.util.Objects;
+
 public class Bus extends Vehicle {
 
     private model.Route route;
@@ -38,4 +40,18 @@ public class Bus extends Vehicle {
                 ", Route: " + route +
                 ", Seats: " + passengers + "/" + getCapacity();
     }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Bus bus = (Bus) obj;
+        return Objects.equals(getId(), bus.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getId());
+    }
+    // =====================
+}
 }
