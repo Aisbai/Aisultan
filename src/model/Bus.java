@@ -52,6 +52,5 @@ public class Bus extends Vehicle {
     public int hashCode() {
         return Objects.hash(getId());
     }
-    // =====================
 }
-}
+

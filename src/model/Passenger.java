@@ -21,7 +21,7 @@ public class Passenger {
         tickets++;
     }
 
-    public String getId() {
+    public int getId() {
         return id;
     }
 
