@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DdlMappings">
+    <mapping uuid="fa8753c4-673a-4ba7-84cf-9697ada3d4c0" name="transport_db">
+      <data-sources db="e9f92bed-55f8-4aaf-8452-3cadf1bd4681" ddl="c2fdb29e-11e9-414a-9f68-49321ff079e8" />
+    </mapping>
+  </component>
+</project>

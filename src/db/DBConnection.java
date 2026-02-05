@@ -1,3 +1,5 @@
+package db;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -5,7 +7,7 @@ import java.sql.SQLException;
 public class DBConnection {
     private static final String URL = "jdbc:postgresql://localhost:5432/transport_db";
     private static final String USER = "postgres";
-    private static final String PASSWORD = "1234"; // ← поменяй если нужно
+    private static final String PASSWORD = "@SQL4321";
 
     public static Connection getConnection() {
         try {
